@@ -84,7 +84,7 @@ export const experience: Experience[] = [
 
   {
     company: "Plater Labs",
-    role: "React Developer",
+    role: "React Developer Intern",
     period: "Jan 2024 — Mar 2024",
     location: "Remote",
     description:
