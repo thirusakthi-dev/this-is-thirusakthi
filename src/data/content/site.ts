@@ -61,7 +61,7 @@ export const sections: SectionCopy = {
 };
 
 export const stats: Stat[] = [
-  { label: "Production Experiences", value: "2+", icon: TrendingUp },
+  { label: "Production Experiences", value: "2+ Years", icon: TrendingUp },
   { label: "Projects Crafted", value: "10+", icon: Sparkles },
   { label: "Technologies", value: "15+", icon: Bot },
 ];
