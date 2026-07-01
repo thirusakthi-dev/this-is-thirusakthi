@@ -1,26 +1,340 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------------- */
+/*  Semantic theme tokens — minimal, single-accent (calm dark, dark-only)     */
+/*  ~92% neutral; the accent appears only on active nav, CTAs, status dots,   */
+/*  links and a few key highlights.                                          */
+/* ------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0c0e;
+  --surface: #131417;
+  --surface-2: #1a1c20;
+  --border: #26282e;
+  --text: #ecedef;
+  --text-muted: #9a9da4;
+
+  --primary: #38bdf8; /* tamed cyan — the single accent */
+  --primary-hover: #7dd3fc;
+  --primary-contrast: #04121a;
+  --ring: #38bdf8;
+  /* Accent the constellation reads directly (kept for clarity; equals --primary). */
+  --primary-dark: #38bdf8;
+
+  --success: #34d399;
+  --danger: #f87171;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -12px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --shadow-soft: var(--shadow);
+
+  --font-display: var(--ff-display);
+  --font-body: var(--ff-body);
+  --font-mono: var(--ff-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Never scroll horizontally: clip stray off-viewport overflow (decorative
+     absolutely-positioned elements) without creating a scroll container, so
+     vertical scroll + scroll-snap stay intact. `hidden` is the older fallback;
+     `clip` (where supported) has no scroll-container side effects. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Smooth, scoped theme transition (color-ish props only — never transform). */
+@media (prefers-reduced-motion: no-preference) {
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/*  Keyframes (calm, GPU-friendly — transform/opacity only)                   */
+/* ------------------------------------------------------------------------- */
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes type-in {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes skill-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Gentle, seamless ambient orbit: the icon layer rotates very slowly while
+   each icon counter-rotates the same amount to stay upright. Pure CSS (GPU
+   transform), so the loop is continuous with no JS stutter or reset.
+   Reduced motion freezes both via the global rule below. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hard on/off blink for the terminal cursor (~2x per second). */
+@keyframes term-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.orbit-rotate {
+  animation: orbit-spin 120s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* Counter-rotating ring (opposite direction) — used to alternate ring spin. */
+.orbit-rotate-ccw {
+  animation: orbit-spin 120s linear infinite reverse;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* Keeps an icon upright while its layer spins. `.orbit-counter` cancels a CW
+   (`.orbit-rotate`) layer; `.orbit-counter-ccw` cancels a CCW
+   (`.orbit-rotate-ccw`) layer. Same 120s so the spin is exactly undone. */
+.orbit-counter {
+  animation: orbit-spin 120s linear infinite reverse;
+  transform-origin: 0 0;
+}
+.orbit-counter-ccw {
+  animation: orbit-spin 120s linear infinite;
+  transform-origin: 0 0;
+}
+
+/* Hero name/role accent glow. The name gets a soft, slowly pulsing --primary
+   text-glow; the role a subtler static one. Under prefers-reduced-motion the
+   global rule freezes the pulse at its base frame, so the glow stays but stops
+   animating (no motion). */
+.hero-name-glow {
+  text-shadow:
+    0 0 16px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 0 36px color-mix(in srgb, var(--primary) 24%, transparent);
+  animation: hero-glow-pulse 3.2s ease-in-out infinite;
+}
+@keyframes hero-glow-pulse {
+  0%,
+  100% {
+    text-shadow:
+      0 0 16px color-mix(in srgb, var(--primary) 45%, transparent),
+      0 0 36px color-mix(in srgb, var(--primary) 24%, transparent);
+  }
+  50% {
+    text-shadow:
+      0 0 22px color-mix(in srgb, var(--primary) 62%, transparent),
+      0 0 48px color-mix(in srgb, var(--primary) 34%, transparent);
+  }
+}
+.hero-role-glow {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+/* About paragraph: key terms highlighted in accent cyan with a soft glow. */
+.about-hl {
+  color: var(--primary);
+  font-weight: 500;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* About skill chips: monospace accent pills that brighten + glow + lift on
+   hover. Token-driven so they track --primary. */
+.about-chip {
+  font-family: var(--ff-mono, monospace);
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  color: #9fe3ff;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.about-chip:hover {
+  color: #d6f4ff;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--primary) 55%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Minimal hero social icons: muted by default; on hover/keyboard-focus they
+   turn accent cyan, lift slightly, and gain a soft --primary glow. No box. */
+.social-link {
+  color: #8b95a5;
+  transition: color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--primary);
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 55%, transparent));
+}
+
+/* ------------------------------------------------------------------------- */
+/*  Component classes                                                         */
+/* ------------------------------------------------------------------------- */
+
+@utility caret-blink {
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+
+/* Skill logos: clean floating icons — bright cyan-tinted with a soft accent
+   glow (no circle/border around them), brand color + stronger glow on hover. */
+.skill-glow {
+  fill: color-mix(in srgb, var(--primary) 22%, var(--text));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 45%, transparent));
+  transition: fill 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+}
+.skill-tile:hover .skill-glow,
+.skill-tile:focus-within .skill-glow {
+  fill: var(--brand);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 65%, transparent));
+  transform: scale(1.12);
+}
+
+/* Pulsing glowing "neural core" orb at the center of the skills orbit: a
+   luminous sphere (radial gradient) that gently breathes, with an accent ring
+   pulse expanding outward. The global reduced-motion rule freezes both at their
+   final frame → a static glowing orb with no ring. */
+.orb-core {
+  background: radial-gradient(
+    circle at 50% 40%,
+    #eafdff 0%,
+    color-mix(in srgb, var(--primary) 80%, #ffffff) 28%,
+    var(--primary) 56%,
+    color-mix(in srgb, var(--primary) 48%, #02121d) 100%
+  );
+  box-shadow:
+    0 0 24px -2px color-mix(in srgb, var(--primary) 80%, transparent),
+    0 0 52px -6px color-mix(in srgb, var(--primary) 58%, transparent),
+    inset 0 0 14px -4px rgba(255, 255, 255, 0.55);
+  animation: orb-pulse 2.1s ease-in-out infinite;
+}
+.orb-ring {
+  border: 1.5px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  opacity: 0;
+  animation: orb-ring 2.2s ease-out infinite;
+}
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.18);
+  }
+}
+@keyframes orb-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Minimal custom cursor ring — thin, brightens to accent over interactives. */
+.cursor-ring {
+  border-width: 1.5px;
+  border-color: var(--text-muted);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.cursor-ring[data-hover="true"] {
+  border-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+/* Hide the cursor ring over the constellation hero (the dot stays). */
+html.zodiac-hover .cursor-ring {
+  opacity: 0 !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/*  Base utilities                                                            */
+/* ------------------------------------------------------------------------- */
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hide native cursor only while the custom cursor is active. */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Respect reduced motion: kill smooth scroll + neutralize all animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

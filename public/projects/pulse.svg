@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Pulse Marketing Site placeholder">
+  <!-- TODO: replace with a real screenshot of the project -->
+  <rect width="1600" height="900" fill="#131417"/>
+  <rect x="1" y="1" width="1598" height="898" fill="none" stroke="#26282E" stroke-width="2"/>
+  <circle cx="800" cy="372" r="46" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.85"/>
+  <circle cx="800" cy="372" r="6" fill="#38BDF8"/>
+  <text x="800" y="520" text-anchor="middle" font-family="'Space Grotesk',Segoe UI,sans-serif" font-size="66" font-weight="700" fill="#ECEDEF">Pulse Marketing Site</text>
+  <text x="800" y="576" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#9A9DA4">placeholder · screenshot coming soon</text>
+</svg>
