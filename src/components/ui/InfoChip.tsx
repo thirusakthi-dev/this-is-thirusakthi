@@ -57,10 +57,10 @@ export function InfoChip({
         />
       </span>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-xs uppercase tracking-wide text-text-muted">
+        <span className="text-[10px] sm:text-xs uppercase tracking-wide text-text-muted break-words">
           {label}
         </span>
-        <span className="truncate text-base font-semibold text-text">
+        <span className="text-xs sm:text-sm md:text-base font-semibold text-text break-words">
           {value}
         </span>
       </div>

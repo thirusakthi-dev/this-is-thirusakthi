@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "AI Integration",
     ],
-    image: "/projects/antar.jpg",
+    image: "/projects/antar.png",
     liveUrl: "",
     repoUrl: "",
     year: 2026,

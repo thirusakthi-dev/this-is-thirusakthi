@@ -209,7 +209,7 @@ export function About() {
         {/* Intro: two bright paragraphs (key terms glow in the 5-color
               palette) → a 4-point capability list with glowing diamond markers
               → a skill-chip row. */}
-        <Card variant="flat" className="p-6 sm:p-8">
+        <Card variant="flat" className=" min-w-0 p-6 sm:p-8">
           <div className="flex h-full flex-col gap-6">
             <div className="flex flex-col gap-3">
               {PARAS.map((para, i) => (
@@ -257,7 +257,7 @@ export function About() {
               items-stretch); the chips grow equally (flex-1) to fill it, with no
               empty gap below. On mobile the column is auto-height, so flex-1 has
               no free space to distribute and the chips stack at natural size. */}
-        <RevealGroup className="flex flex-col gap-3" stagger={0.06}>
+        <RevealGroup className="min-w-0 flex flex-col gap-3" stagger={0.06}>
           {about.map((item, i) => (
             <RevealItem key={item.label} className="flex-1">
               <InfoChip
