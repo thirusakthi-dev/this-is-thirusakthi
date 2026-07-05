@@ -12,6 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 // Gamify SYNC/LVL HUD — temporarily hidden (re-enable by uncommenting here + below).
 // import { SystemHUD } from "@/components/hud/SystemHUD";
 import { BootSequence } from "@/components/hud/BootSequence";
+import { Analytics } from "@vercel/analytics/next";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--ff-display",
@@ -110,6 +111,7 @@ export default function RootLayout({
           <Footer />
           <BootSequence />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
