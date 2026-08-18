@@ -290,22 +290,22 @@ export const skills: Skill[] = [
   },
 
   // Backend
-  {
-    name: "Python",
-    category: "Backend",
-    level: 92,
-    years: 3,
-    description: "Backend logic, APIs, and automation.",
-    ...icon(siPython),
-  },
-  {
-    name: "FastAPI",
-    category: "Backend",
-    level: 88,
-    years: 2,
-    description: "Fast and modern REST API development.",
-    ...icon(siFastapi),
-  },
+  // {
+  //   name: "Python",
+  //   category: "Backend",
+  //   level: 92,
+  //   years: 3,
+  //   description: "Backend logic, APIs, and automation.",
+  //   ...icon(siPython),
+  // },
+  // {
+  //   name: "FastAPI",
+  //   category: "Backend",
+  //   level: 88,
+  //   years: 2,
+  //   description: "Fast and modern REST API development.",
+  //   ...icon(siFastapi),
+  // },
   {
     name: "Node.js",
     category: "Backend",
@@ -340,30 +340,30 @@ export const skills: Skill[] = [
   },
 
   // Databases
-  {
-    name: "PostgreSQL",
-    category: "Databases",
-    level: 85,
-    years: 3,
-    description: "Relational database design and queries.",
-    ...icon(siPostgresql),
-  },
-  {
-    name: "Supabase",
-    category: "Databases",
-    level: 85,
-    years: 2,
-    description: "Backend-as-a-service platform.",
-    ...icon(siSupabase),
-  },
-  {
-    name: "Prisma",
-    category: "Databases",
-    level: 85,
-    years: 2,
-    description: "Type-safe ORM for database access.",
-    ...icon(siPrisma),
-  },
+  // {
+  //   name: "PostgreSQL",
+  //   category: "Databases",
+  //   level: 85,
+  //   years: 3,
+  //   description: "Relational database design and queries.",
+  //   ...icon(siPostgresql),
+  // },
+  // {
+  //   name: "Supabase",
+  //   category: "Databases",
+  //   level: 85,
+  //   years: 2,
+  //   description: "Backend-as-a-service platform.",
+  //   ...icon(siSupabase),
+  // },
+  // {
+  //   name: "Prisma",
+  //   category: "Databases",
+  //   level: 85,
+  //   years: 2,
+  //   description: "Type-safe ORM for database access.",
+  //   ...icon(siPrisma),
+  // },
 
   // Tools & Workflow
   {
@@ -408,12 +408,12 @@ export const skills: Skill[] = [
     description: "Deployment for modern web applications.",
     ...icon(siVercel),
   },
-  {
-    name: "Docker",
-    category: "Cloud & Deployment",
-    level: 70,
-    years: 0.5,
-    description: "Basic containerization for apps.",
-    ...icon(siDocker),
-  },
+  // {
+  //   name: "Docker",
+  //   category: "Cloud & Deployment",
+  //   level: 70,
+  //   years: 0.5,
+  //   description: "Basic containerization for apps.",
+  //   ...icon(siDocker),
+  // },
 ];
