@@ -47,7 +47,7 @@ export const about: AboutItem[] = [
   {
     icon: Clock,
     label: "Experience",
-    value: "2.5+ Years Building Production Apps.",
+    value: "2+ Years Building Production Apps.",
   },
   {
     icon: MapPin,
@@ -66,7 +66,7 @@ export const about: AboutItem[] = [
   {
     icon: Clock,
     label: "Experience",
-    value: "2.5+ Years Building Production Apps",
+    value: "2+ Years Building Production Apps",
   },
   { icon: MapPin, label: "Location", value: "Chennai, India" },
 ];
