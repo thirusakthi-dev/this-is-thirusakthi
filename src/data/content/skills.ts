@@ -330,14 +330,14 @@ export const skills: Skill[] = [
     description: "Designing effective prompts for AI systems.",
     ...icon(siSparkar),
   },
-  {
-    name: "AI App Integration",
-    category: "AI & Integrations",
-    level: 85,
-    years: 2,
-    description: "Building AI-powered features in web apps.",
-    ...icon(siIrobot),
-  },
+  // {
+  //   name: "AI App Integration",
+  //   category: "AI & Integrations",
+  //   level: 85,
+  //   years: 2,
+  //   description: "Building AI-powered features in web apps.",
+  //   ...icon(siIrobot),
+  // },
 
   // Databases
   // {
